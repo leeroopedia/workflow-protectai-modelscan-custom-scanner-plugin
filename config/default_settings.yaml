@@ -1,0 +1,38 @@
+# Custom Scanner Plugin - Configuration
+#
+# This YAML file documents the configuration structure for the custom ONNX
+# scanner plugin. The actual settings are built programmatically via
+# src/custom_scanner/settings.py, but this file serves as a reference
+# for the available configuration options.
+#
+# To use TOML-based configuration with ModelScan CLI, generate a settings file
+# and add the entries below to the [scanners] section.
+
+# Scanner registration
+# The key is the fully-qualified Python class path
+scanner:
+  class_path: "src.custom_scanner.scanners.OnnxUnsafeOpScan"
+  enabled: true
+  supported_extensions:
+    - ".onnx"
+
+  # Operators considered unsafe
+  # Each key is an ONNX operator name; the value is the severity level
+  unsafe_ops:
+    If: "MEDIUM"
+    Loop: "MEDIUM"
+    Scan: "LOW"
+
+  # Trusted opset domains
+  # Any domain not in this list triggers a HIGH severity issue
+  allowed_domains:
+    - ""          # default ONNX domain
+    - "ai.onnx"
+    - "ai.onnx.ml"
+
+# Format middleware extension
+# Maps the ONNX format identifier to file extensions
+middleware:
+  format_mapping:
+    ONNX:
+      - ".onnx"
